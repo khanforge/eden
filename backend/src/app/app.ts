@@ -6,8 +6,19 @@ import { errorMiddelware } from "common/middleware/error.middleware.js";
 import authRouter from "@modules/auth/routes/index.js";
 import PermissionRouter from "@modules/permission/routes/index.js"
 import GroupRouter from "@modules/Group/routes/index.js";
+import cors from "cors"
+import morgan from "morgan";
+
 
 const app: Express = express()
+
+app.use(morgan("dev"));
+
+// cors handling
+app.use(cors({
+    origin: "http://localhost:3000",
+    credentials: true
+}))
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -32,5 +43,6 @@ app.use(`${config.app.api_prefix}/groups`, GroupRouter)
 
 // middleware
 app.use(errorMiddelware);
+
 
 export default app; 

@@ -17,7 +17,11 @@ export class EmployeeController{
 
     async getAll(_req: Request, res: Response) {
         const employees = await this.employeeService.getAll();
-        return res.status(200).json(employees);
+        return res.status(200).json({
+            success: true,
+            message: "employee fetch successfully",
+            data: employees
+        });
     }
 
     async getByEmployeeCode(req: Request<EmployeeParams>, res: Response) {

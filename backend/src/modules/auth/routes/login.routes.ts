@@ -14,5 +14,6 @@ const authController = new AuthController(authService);
 console.log("login router")
 router.post("/login", asyncHandler(authController.login.bind(authController)));
 router.post("/logout", asyncHandler(authController.logout.bind(authController)));
+router.get("/me", asyncHandler(authController.me.bind(authController)));
 
 export default router;

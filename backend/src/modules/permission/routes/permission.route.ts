@@ -13,10 +13,7 @@ const service = new PermissionServices(repo);
 const controller = new PermissionController(service);
 
 console.log("permission routes.ts");
-router.get("/", (req, res, next) => {
-    console.log("GET on permission!");
-    next();
-}, asyncHandler(controller.getAll.bind(controller)));
+router.get("/", asyncHandler(controller.getAll.bind(controller)));
 router.post("/", asyncHandler(controller.create.bind(controller)));
 router.get("/:code", asyncHandler(controller.getByCode.bind(controller)));
 router.patch("/:code", asyncHandler(controller.update.bind(controller)));
