@@ -24,7 +24,7 @@ const employeeSchema = z.object({
   phone: z.string().min(10, "Enter a valid phone number"),
   designation: z.string().min(2, "Designation is required"),
   department: z.string().min(2, "Department is required"),
-  salary: z.coerce.number().positive("Salary must be a positive number"),
+  salary: z.number().positive("Salary must be a positive number"),
   joiningDate: z.string().min(1, "Joining date is required"),
   status: z.enum(["ACTIVE", "INACTIVE"]),
 });

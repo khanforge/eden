@@ -30,11 +30,16 @@ export interface PaginatedResponse<T> {
 }
 
 export interface CreateEmployeePayload {
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
+  phone: string;
   designation: string;
   department: string;
+  salary: number;
+  joiningDate: string;
   status: EmployeeStatus;
+  password?: string;
 }
 
 export type UpdateEmployeePayload = Partial<CreateEmployeePayload>;
