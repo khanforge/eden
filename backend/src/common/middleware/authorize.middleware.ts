@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 
-export const authorize = (permissionCode:string) => async (
+export const authorize = (permissionCode:string) => (
     req: Request,
     res: Response,
     next: NextFunction
@@ -23,4 +23,5 @@ export const authorize = (permissionCode:string) => async (
         })
     }
     next();
+    return;
 } 

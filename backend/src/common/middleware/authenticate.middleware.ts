@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { verifyAccessToken } from "@modules/auth/utils/jwt.js";
 import { EmployeeRepository } from "@modules/employee/repositories/employee.repository.js";
-import { AuthenticatedUser } from "@modules/employee/interfaces/authenticated-user.interface.js";
+import { AuthenticatedGroup } from "@modules/employee/interfaces/authenticated-user.interface.js";
 
 const employeeRepository = new EmployeeRepository();
 
@@ -23,16 +23,23 @@ export async function authenticate(req: Request, res: Response, next: NextFuncti
         }
         const employee = await employeeRepository.findByEmployeeCode(payload.employeeCode);
         if (!employee) {
-            return res.status(200).json({
+            return res.status(401).json({
                 success: false,
                 message: "Username not found!"
             })
         }
-        const employeeObject = employee!.toObject();
-
-        req.user = employeeObject as AuthenticatedUser;
+        const employeeObject = employee.toObject();
+        req.user = {
+            _id: employeeObject._id,
+            employeeCode: employeeObject.employeeCode,
+            firstName: employeeObject.firstName,
+            lastName: employeeObject.lastName,
+            email: employeeObject.email,
+            groups: employeeObject.groups as unknown as AuthenticatedGroup[],
+        };
         
         next();
+        return;
 
     } catch {
         return res.status(401).json({
