@@ -1,11 +1,11 @@
 import express, { type Express } from "express"
 import healthRoute from "../modules/healh/index.js";
 import EmployeeRouter from "../modules/employee/routes/employee.routes.js";
-import { config  } from "config/env.js";
-import { errorMiddelware } from "common/middleware/error.middleware.js";
-import authRouter from "@modules/auth/routes/index.js";
-import PermissionRouter from "@modules/permission/routes/index.js"
-import GroupRouter from "@modules/Group/routes/index.js";
+import { config  } from "../config/env.js"; 
+import { errorMiddelware } from "../common/middleware/error.middleware.js";
+import authRouter from "../modules/auth/routes/index.js";
+import PermissionRouter from "../modules/permission/routes/index.js"
+import GroupRouter from "../modules/Group/routes/index.js";
 import cors from "cors"
 import morgan from "morgan";
 

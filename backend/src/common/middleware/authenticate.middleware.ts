@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
-import { verifyAccessToken } from "@modules/auth/utils/jwt.js";
-import { EmployeeRepository } from "@modules/employee/repositories/employee.repository.js";
-import { AuthenticatedGroup } from "@modules/employee/interfaces/authenticated-user.interface.js";
+import { verifyAccessToken } from "../../modules/auth/utils/jwt.js";
+import { EmployeeRepository } from "../../modules/employee/repositories/employee.repository.js";
+import { AuthenticatedGroup } from "../../modules/employee/interfaces/authenticated-user.interface.js";
 
 const employeeRepository = new EmployeeRepository();
 

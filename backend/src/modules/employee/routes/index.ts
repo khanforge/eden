@@ -1,3 +1,3 @@
-import EmployeeRouter from "../routes/employee.routes.js";
+import EmployeeRouter from "./employee.routes.js";
 
 export default EmployeeRouter;

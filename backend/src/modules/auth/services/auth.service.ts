@@ -1,6 +1,6 @@
 import bcrypt from "bcrypt";
 
-import { EmployeeRepository } from "@modules/employee/repositories/employee.repository.js";
+import { EmployeeRepository } from "../../employee/repositories/employee.repository.js";
 import type { LoginDto } from "../dto/login.dto.js";
 import { generateAccessToken } from "../utils/jwt.js";
 

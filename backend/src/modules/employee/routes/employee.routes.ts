@@ -4,8 +4,8 @@ import { EmployeeRepository } from "../repositories/employee.repository.js";
 import { EmployeeService } from "../services/employee.service.js";
 import { Router } from "express";
 import { asyncHandler } from "../../../common/utils/async-handler.js";
-import { authenticate } from "common/middleware/authenticate.middleware.js";
-import { authorize } from "common/middleware/authorize.middleware.js";
+import { authenticate } from "../../../common/middleware/authenticate.middleware.js";
+import { authorize } from "../../../common/middleware/authorize.middleware.js";
 
 const router = Router()
 

@@ -1,6 +1,6 @@
-import { EmployeeRepository } from "@modules/employee/repositories/employee.repository.js";
+import { EmployeeRepository } from "../../employee/repositories/employee.repository.js";
 import { GroupRepository } from "../repositories/group.repositroy.js";
-import { PermissionRepository } from "@modules/permission/repositories/permission.repositories.js";
+import { PermissionRepository } from "../../permission/repositories/permission.repositories.js";
 import { createGroupDto } from "../dto/create-group.dto.js";
 import { updateGroupDto } from "../dto/update-group.dto.js";
 
