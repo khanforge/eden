@@ -12,11 +12,16 @@ import morgan from "morgan";
 
 const app: Express = express()
 
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://eden-b26l.vercel.app",
+];
+
 app.use(morgan("dev"));
 
 // cors handling
 app.use(cors({
-    origin: "http://localhost:3000",
+    origin: allowedOrigins,
     credentials: true
 }))
 
