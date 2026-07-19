@@ -35,6 +35,11 @@ export async function authenticate(req: Request, res: Response, next: NextFuncti
             firstName: employeeObject.firstName,
             lastName: employeeObject.lastName,
             email: employeeObject.email,
+            phone: employeeObject.phone, 
+            department: employeeObject.department||"", 
+            designation: employeeObject.designation || "", 
+            salary: employeeObject.salary, 
+            joiningDate: employeeObject.joiningDate?.toISOString().split("T")[0],
             groups: employeeObject.groups as unknown as AuthenticatedGroup[],
         };
         

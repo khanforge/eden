@@ -1,4 +1,6 @@
 export const PERMISSIONS = [
+  // Dashboard
+  {name: "View Dashboard", code:"dashboard.view", module: "dashboard"},
   // Employee
   { name: "View Employees", code: "employee.view", module: "employee" },
   { name: "Create Employee", code: "employee.create", module: "employee" },

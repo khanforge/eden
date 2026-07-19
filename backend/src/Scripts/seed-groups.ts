@@ -2,25 +2,21 @@ import { connectDatabase } from "../infrastructure/database/database.js";
 import { GroupModel } from "../modules/Group/models/group.models.js";
 import { PermissionModel } from "../modules/permission/models/permission.models.js";
 
-async function createGroupIfExists(
+async function updateGroupIfExists(
   name: string,
-  description: string,
+  _description: string,
   permissionCodes: string[]
 ) {
   await connectDatabase();
-
-  // Delete existing group if it exists
-  await GroupModel.deleteOne({ name });
-
   const permissions = await PermissionModel.find({
     code: { $in: permissionCodes },
   });
 
-  await GroupModel.create({
-    name,
-    description,
-    permissions: permissions.map((p) => p._id),
-  });
+  await GroupModel.findOneAndUpdate(
+    {name},
+    { permissions: permissions.map((p) => p._id) },
+    {new: true, runValidation:true}
+  );
 
   console.log(`${name} created/updated`);
 }
@@ -37,7 +33,7 @@ async function createGroup(
   if (exists) {
     console.log(`${name} already exists`);
     if (replace == true) {
-      createGroupIfExists(name, description, permissionCodes)
+      updateGroupIfExists(name, description, permissionCodes)
     }
     return;
   }
@@ -79,6 +75,7 @@ async function seedGroups() {
       "employee.assign-group",
       "group.view",
       "permission.view",
+      "dashboard.view"
     ]
   );
 
@@ -109,7 +106,7 @@ async function seedGroups() {
 
 seedGroups();
 
-await createGroup(
+await updateGroupIfExists(
     "HR Manager",
     "HR management access",
     [
@@ -120,6 +117,6 @@ await createGroup(
       "employee.assign-group",
       "group.view",
       "permission.view",
+      "dashboard.view"
   ],
-    true
   );

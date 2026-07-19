@@ -17,5 +17,10 @@ export interface AuthenticatedUser {
   firstName: string;
   lastName: string;
   email: string;
+  phone: string;
+  department?: string;
+  designation?: string;
+  salary?: number;
+  joiningDate?: string;
   groups: AuthenticatedGroup[];
 }
