@@ -10,7 +10,6 @@ import {
 } from "@/utils/types/employee";
 
 export function useEmployees(params: EmployeeListParams) {
-    console.log("from use employees >>>>>> ", params);
   return useQuery({
     queryKey: ["employees", params],
     queryFn: () => EmployeeService.list(params),

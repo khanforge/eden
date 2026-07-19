@@ -1,4 +1,5 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+import {toast} from "sonner"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -26,6 +27,12 @@ axiosInstance.interceptors.response.use(
       if (typeof window !== "undefined") {
         localStorage.removeItem("token");
         window.location.href = "/login";
+      }
+    }
+    if (error.response?.status === 403) {
+      toast.error("You are not authorized!")
+      if (typeof window !== "undefined") {
+        window.location.href = "/profile"
       }
     }
 

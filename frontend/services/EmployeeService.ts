@@ -13,6 +13,7 @@ export const EmployeeService = {
     const { data } = await axiosInstance.get<PaginatedResponse<Employee>>("/employee", {
       params,
     });
+    console.log("print use employees  ",data);
     return data;
   },
 
@@ -37,7 +38,7 @@ export const EmployeeService = {
 
   assignGroups: async (code: string, payload: AssignGroupsPayload): Promise<Employee> => {
     const { data } = await axiosInstance.patch<Employee>(
-      `/employee/${code}/groups`,
+      `/groups/assign/${code}`,
       payload
     );
     return data;

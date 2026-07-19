@@ -17,7 +17,7 @@ export default function EmployeesPage() {
   const [search, setSearch] = useState("");
 
   const { data, isLoading, isError } = useEmployees({ page, limit: LIMIT, search });
-  console.log("Employee page", data)
+  console.log("page employee listing ",data);
   const handleSearch = useCallback((value: string) => {
     setSearch(value);
     setPage(1);
@@ -59,7 +59,7 @@ export default function EmployeesPage() {
             </thead>
             <tbody>
               {data.data.map((employee) => (
-                <tr key={employee.id} className="border-b border-gray-100 last:border-0">
+                <tr key={employee._id} className="border-b border-gray-100 last:border-0">
                   <td className="px-4 py-3 font-medium text-gray-900">{employee.employeeCode}</td>
                   <td className="px-4 py-3 font-medium text-gray-900">{`${employee.firstName} ${employee.lastName}`}</td>
                   <td className="px-4 py-3 text-gray-600">{employee.email}</td>

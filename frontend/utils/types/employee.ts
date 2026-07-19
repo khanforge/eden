@@ -1,7 +1,7 @@
 export type EmployeeStatus = "ACTIVE" | "INACTIVE";
 
 export interface Employee {
-    id: string;
+    _id: string;
     employeeCode: string;
     firstName: string;
     lastName: string;

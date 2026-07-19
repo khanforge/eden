@@ -14,7 +14,8 @@ interface GroupAssignmentProps {
 export function GroupAssignment({ employeeCode, currentGroups }: GroupAssignmentProps) {
   const { data: groups, isLoading } = useGroups();
   const { mutate, isPending, isSuccess } = useAssignGroups(employeeCode);
-
+  console.table(groups);
+  console.log(currentGroups);
   const [selected, setSelected] = useState<string[]>(currentGroups);
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export function GroupAssignment({ employeeCode, currentGroups }: GroupAssignment
 
   const toggleGroup = (groupId: string) => {
     setSelected((prev) =>
-      prev.includes(groupId) ? prev.filter((id) => id !== groupId) : [...prev, groupId]
+      prev.includes(groupId) ? prev.filter((_id) => _id !== groupId) : [...prev, groupId]
     );
   };
 
@@ -48,13 +49,13 @@ export function GroupAssignment({ employeeCode, currentGroups }: GroupAssignment
       <div className="space-y-2">
         {groups.map((group) => (
           <label
-            key={group.id}
+            key={group._id}
             className="flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm hover:bg-gray-50"
           >
             <input
               type="checkbox"
-              checked={selected.includes(group.id)}
-              onChange={() => toggleGroup(group.id)}
+              checked={selected.includes(group._id)}
+              onChange={() => toggleGroup(group._id)}
               className="h-4 w-4 rounded border-gray-300"
             />
             {group.name}
