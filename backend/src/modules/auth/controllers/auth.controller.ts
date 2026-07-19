@@ -1,9 +1,5 @@
 import { Request, Response } from "express";
 import { AuthService } from "../services/auth.service.js";
-import { verifyAccessToken } from "../utils/jwt.js";
-import { EmployeeRepository } from "@modules/employee/repositories/employee.repository.js";
-
-const employeeRepository = new EmployeeRepository();
 
 export class AuthController {
     constructor(

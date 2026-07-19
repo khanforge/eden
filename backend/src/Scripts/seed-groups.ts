@@ -107,7 +107,7 @@ async function seedGroups() {
   process.exit(0);
 }
 
-// seedGroups();
+seedGroups();
 
 await createGroup(
     "HR Manager",
