@@ -87,7 +87,9 @@ export function EmployeeForm({
         type="number"
         step="0.01"
         error={errors.salary}
-        {...register("salary")}
+        {...register("salary", {
+          valueAsNumber: true
+        })}
       />
       <FormField
         label="Joining Date"

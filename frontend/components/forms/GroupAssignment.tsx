@@ -14,18 +14,18 @@ interface GroupAssignmentProps {
 export function GroupAssignment({ employeeCode, currentGroups }: GroupAssignmentProps) {
   const { data: groups, isLoading } = useGroups();
   const { mutate, isPending, isSuccess } = useAssignGroups(employeeCode);
-  console.table(groups);
-  console.log(currentGroups);
-  const [selected, setSelected] = useState<string[]>(currentGroups);
+  
+  const [selected, setSelected] = useState<string[]>([]);
 
   useEffect(() => {
-    setSelected(currentGroups);
+    setSelected(currentGroups.map(grp => grp));
   }, [currentGroups]);
 
   const toggleGroup = (groupId: string) => {
     setSelected((prev) =>
       prev.includes(groupId) ? prev.filter((_id) => _id !== groupId) : [...prev, groupId]
-    );
+  );
+  console.log(selected)
   };
 
   const handleSave = () => {

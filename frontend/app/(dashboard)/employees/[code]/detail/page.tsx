@@ -6,10 +6,13 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Loader } from "@/components/ui/Loader";
 import { GroupAssignment } from "@/components/forms/GroupAssignment";
+import { usePermissions } from "@/hooks/usePermissions";
 
 export default function EmployeeDetailPage() {
   const { code } = useParams<{ code: string }>();
   const router = useRouter();
+
+  const {hasPermission} = usePermissions();
 
   const { data: employee, isLoading, isError } = useEmployee(code);
 
@@ -45,10 +48,18 @@ export default function EmployeeDetailPage() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="mb-4 text-sm font-semibold text-gray-900">Group Assignment</h2>
-        <GroupAssignment employeeCode={code} currentGroups={employee.groups} />
-      </div>
+      {
+        hasPermission("dashboard.view") && (
+          <div className="rounded-lg border border-gray-200 bg-white p-6">
+            <h2 className="mb-4 text-sm font-semibold text-gray-900">Group Assignment</h2>
+            <GroupAssignment employeeCode={code} currentGroups={
+                  (employee.groups as unknown as { _id: string }[]).map(group => group._id)
+                }
+            />
+          </div>
+        )
+      }
+      
     </div>
   );
 }

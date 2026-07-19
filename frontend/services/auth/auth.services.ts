@@ -14,7 +14,6 @@ export const AuthService = {
 
   getCurrentUser: async (): Promise<User> => {
       const { data } = await axiosInstance.get<User>("/auth/me");
-      console.log(data);
     return data;
   },
 };

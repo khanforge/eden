@@ -45,7 +45,7 @@ export default function EditEmployeePage() {
         submitLabel="Save Changes"
         onSubmit={(values) =>
           mutate(values, {
-            onSuccess: () => router.push(`/employees/${code}`),
+            onSuccess: () => router.push(`/employees/${code}/detail`),
           })
         }
       />

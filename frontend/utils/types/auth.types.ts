@@ -1,9 +1,16 @@
 export interface User {
-  id: string;
+  _id: string;
   firstName: string;
   lastName: string;
   email: string;
+  phone: string;
   groups: string[];
+  department: string;
+  designation: string;
+  salary: string;
+  joiningDate: string;
+  employeeCode: string;
+  permissions: string[];
 }
 
 export interface LoginPayload {
