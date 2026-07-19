@@ -1,6 +1,7 @@
 import { EmployeeModel } from "../models/employee.model.js";
 import type { CreateEmployeeDto } from "../dto/create-employee.dto.js";
 import type { UpdateEmployeeDto } from "../dto/update-employee.dto.js";
+import { EmployeeStatus } from "../interfaces/employee.interface.js";
 
 export class EmployeeRepository{
     async create(data: CreateEmployeeDto) {
@@ -82,6 +83,19 @@ export class EmployeeRepository{
     async count() {
         return EmployeeModel.countDocuments();
     }
+
+    async countActive(){
+        return EmployeeModel.countDocuments({
+            status: EmployeeStatus.ACTIVE
+        })
+    }
+
+    async countDeleted(){
+        return EmployeeModel.countDocuments({
+            isActive: false
+        })
+    }
+
     async assignGroups(employeeCode: string, groupIds: string[]) {
         return EmployeeModel.findOneAndUpdate(
             { employeeCode: employeeCode, isActive:true },

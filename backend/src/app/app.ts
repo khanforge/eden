@@ -6,6 +6,7 @@ import { errorMiddelware } from "../common/middleware/error.middleware.js";
 import authRouter from "../modules/auth/routes/index.js";
 import PermissionRouter from "../modules/permission/routes/index.js"
 import GroupRouter from "../modules/Group/routes/index.js";
+import DashboardRouter from "../modules/dashboard/routes/index.js";
 import cors from "cors"
 import morgan from "morgan";
 
@@ -45,6 +46,9 @@ app.use(`${config.app.api_prefix}/permissions`, PermissionRouter)
 // group routes
 console.log(`permission routes loaded ${config.app.api_prefix}/groups`)
 app.use(`${config.app.api_prefix}/groups`, GroupRouter)
+
+// dashboard routes
+app.use(`${config.app.api_prefix}/dashboard`, DashboardRouter)
 
 // middleware
 app.use(errorMiddelware);

@@ -30,5 +30,8 @@ export function useCurrentUser() {
     queryKey: ["currentUser"],
     queryFn: AuthService.getCurrentUser,
     retry: false,
+    staleTime: 60_000,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
   });
 }

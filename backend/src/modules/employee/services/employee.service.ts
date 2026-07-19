@@ -69,4 +69,7 @@ export class EmployeeService{
         }
         return this.employeeRepository.softDelete(empCode);
     }
+    async countEmployees() {
+        return this.employeeRepository.count();
+    }
 }

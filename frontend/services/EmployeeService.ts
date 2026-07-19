@@ -13,7 +13,6 @@ export const EmployeeService = {
     const { data } = await axiosInstance.get<PaginatedResponse<Employee>>("/employee", {
       params,
     });
-    console.log("print use employees  ",data);
     return data;
   },
 

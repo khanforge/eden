@@ -5,13 +5,19 @@ import { useCurrentUser } from "@/hooks/useAuth";
 import { useEmployees } from "@/hooks/useEmployees";
 import { Card } from "@/components/ui/Card";
 import { Loader } from "@/components/ui/Loader";
+import { useDashboardStat } from "@/hooks/useDashboard";
 
 export default function DashboardPage() {
   const { data: user } = useCurrentUser();
   const { data, isLoading } = useEmployees({ page: 1, limit: 1000 });
+  const {data:stats} = useDashboardStat()
+  console.log("stats total ",stats?.total);
+  console.log("stats active ",stats?.totalActive);
+  console.log("stats deleted ",stats?.deleted);
 
-  const total = data?.total ?? 0;
-  const active = data?.data.filter((e) => e.status === "ACTIVE").length ?? 0;
+  const total = stats?.total ?? 0;
+  const active = stats?.totalActive ?? 0;
+  const deleted = stats?.deleted ?? 0;
   const inactive = total - active;
 
   return (
@@ -32,6 +38,7 @@ export default function DashboardPage() {
           <Card label="Total Employees" value={total} icon={Users} />
           <Card label="Active" value={active} icon={UserCheck} />
           <Card label="Inactive" value={inactive} icon={UserX} />
+          <Card label="deleted" value={deleted} icon={UserX} />
         </div>
       )}
     </div>
