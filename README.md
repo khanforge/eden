@@ -1,4 +1,4 @@
-# Eden EMS - Employee Management System
+# Eden EMS - Employee Management System (https://eden-b26l.vercel.app)
 
 A full-stack Employee Management System (EMS) built with **Node.js, Express, TypeScript, MongoDB, React, and Next.js**. The application provides secure authentication, role-based access control (RBAC), employee management, group & permission management, and a modern dashboard.
 
