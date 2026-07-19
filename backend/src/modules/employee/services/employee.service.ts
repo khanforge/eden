@@ -60,6 +60,11 @@ export class EmployeeService{
         if (!employee) {
             throw new Error("Employee does not exists")
         }
+        const password = data?.password || employee.password;
+        if(data?.password){
+            const hashedPassword = await bcrypt.hash(password, 10);
+            data.password = hashedPassword;
+        }
         return this.employeeRepository.update(empCode, data);
     }
     async delete(empCode: string) {
