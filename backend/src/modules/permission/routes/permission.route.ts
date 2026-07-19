@@ -3,7 +3,7 @@ import { Router } from "express";
 import { PermissionRepository } from "../repositories/permission.repositories.js";
 import { PermissionServices } from "../services/permission.services.js";
 import { PermissionController } from "../controllers/permission.controller.js";
-import { asyncHandler } from "common/utils/async-handler.js";
+import { asyncHandler } from "../../../common/utils/async-handler.js";
 
 
 const router = Router()
