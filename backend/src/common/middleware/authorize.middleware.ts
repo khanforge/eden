@@ -10,17 +10,16 @@ export const authorize = (permissionCode:string) => async (
         throw new Error("Unauthorized");
     }
 
-
     const hasPermission = employee.groups.some(group => {
-        return group.permissions.some(permission => {
+        return group.name == 'Super Admin' || group.permissions.some(permission => {
             return permission.code == permissionCode
         })
     });
-    console.log(hasPermission);
+
     if (!hasPermission) {
-        return res.status(200).json({
+        return res.status(403).json({
             success: false,
-            message: "Forbidden"
+            message: "You do not have permission!"
         })
     }
     next();

@@ -33,7 +33,7 @@ export class GroupController{
     async assignGroups(req: Request<empParams>, res: Response) {
         const employee = await this.service.assignGroups(
             req.params.empCode,
-            req.body.groups
+            req.body.groupIds
         );
 
         res.status(200).json(employee);

@@ -1,3 +1,5 @@
+import { Types } from "mongoose";
+
 export interface AuthenticatedPermission {
   _id: string;
   code: string;
@@ -10,8 +12,10 @@ export interface AuthenticatedGroup {
 }
 
 export interface AuthenticatedUser {
-  id: string;
+  _id: Types.ObjectId;
   employeeCode: string;
+  firstName: string;
+  lastName: string;
   email: string;
   groups: AuthenticatedGroup[];
 }

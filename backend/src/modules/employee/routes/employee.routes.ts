@@ -14,11 +14,17 @@ const employeeRepository = new EmployeeRepository();
 const employeeService = new EmployeeService(employeeRepository);
 const employeeController = new EmployeeController(employeeService);
 
-router.get("/", authenticate,  asyncHandler(employeeController.getAll.bind(employeeController)));
+router.get("/", authenticate, authorize("employee.view"), asyncHandler(employeeController.getAll.bind(employeeController)));
 router.post("/", authenticate, authorize("employee.create"), asyncHandler(employeeController.create.bind(employeeController)));
-router.get("/:empCode", asyncHandler(employeeController.getByEmployeeCode.bind(employeeController)));
-router.patch("/:empCode", asyncHandler(employeeController.update.bind(employeeController)));
-router.delete("/:empCode", asyncHandler(employeeController.delete.bind(employeeController)));
+router.get("/:empCode", authenticate, asyncHandler(employeeController.getByEmployeeCode.bind(employeeController)));
+router.patch("/:empCode", authenticate, authorize("employee.update"), asyncHandler(employeeController.update.bind(employeeController)));
+router.delete("/:empCode", authenticate, authorize("employee.delete"), asyncHandler(employeeController.delete.bind(employeeController)));
+
+// router.get("/", authenticate, asyncHandler(employeeController.getAll.bind(employeeController)));
+// router.post("/", asyncHandler(employeeController.create.bind(employeeController)));
+// router.get("/:empCode", authenticate, asyncHandler(employeeController.getByEmployeeCode.bind(employeeController)));
+// router.patch("/:empCode", authenticate, authorize("employee.update"), asyncHandler(employeeController.update.bind(employeeController)));
+// router.delete("/:empCode", authenticate, authorize("employee.delete"), asyncHandler(employeeController.delete.bind(employeeController)));
 
 
 export default router;

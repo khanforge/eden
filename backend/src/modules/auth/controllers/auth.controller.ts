@@ -25,27 +25,28 @@ export class AuthController {
         })
     }
     async me(req: Request, res: Response) {
-        const authHeader = req.headers.authorization;
+        const employee = req.user;
 
-        if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(400).json({
-                status: false,
-                message: "Authentication Required!"
-            })
-        }
-
-        const token = authHeader.split(" ")[1];
-        const payload = verifyAccessToken(token) as {
-            employeeCode: string,
-            email: string
-        }
-        const employee = await employeeRepository.findByEmployeeCode(payload.employeeCode);
-        console.log(employee);
         if (!employee)
             return res.status(400).json({
                 success: false,
                 message: "User not logged in!"
             })
-        return res.status(200).json(employee);
+        
+
+        const { groups, ...employeeData } = employee;
+
+        const permissions = new Set(
+            groups.flatMap(group => {
+                const permissions = group?.permissions;
+                return permissions.map((perm) => perm.code)
+            })
+        )
+
+        return res.status(200).json({
+            ...employeeData,
+            permissions: Array.from(permissions),
+            groups: groups.map(group => group.name)
+        });
     }
 }

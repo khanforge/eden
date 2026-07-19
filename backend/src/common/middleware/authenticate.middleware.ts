@@ -28,7 +28,10 @@ export async function authenticate(req: Request, res: Response, next: NextFuncti
                 message: "Username not found!"
             })
         }
-        req.user = employee as unknown as AuthenticatedUser;
+        const employeeObject = employee!.toObject();
+
+        req.user = employeeObject as AuthenticatedUser;
+        
         next();
 
     } catch {
