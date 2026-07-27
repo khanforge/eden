@@ -55,7 +55,6 @@ export class EmployeeRepository{
         });
     }
     async update(employeeCode: string, data: UpdateEmployeeDto) {
-        console.log("employee repo ", employeeCode)
         return EmployeeModel.findOneAndUpdate(
             { employeeCode: employeeCode },
             data,
