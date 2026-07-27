@@ -1,4 +1,4 @@
-interface company = {
+export interface company = {
     id: string,
     name?: string,
     slug: string,

@@ -41,6 +41,8 @@ const companyAttributes = {
     },
 }
 
-export const companySchema = new Schema(companyAttributes,{
+const companySchema = new Schema(companyAttributes,{
     timestamps: true
 });
+
+export const CompanyModel = model("Company", companySchema);
