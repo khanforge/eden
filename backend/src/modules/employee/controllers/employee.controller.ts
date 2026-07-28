@@ -3,6 +3,7 @@ import { Request, Response } from "express";
 
 interface EmployeeParams{
     empCode: string;
+    companySlug: string;
 }
 
 export class EmployeeController{
@@ -11,12 +12,14 @@ export class EmployeeController{
     ) { }
 
     async create(req: Request, res: Response) {
-        const employee = await this.employeeService.create(req.body);
+        const companySlug = req.params.companySlug;
+        const employee = await this.employeeService.create(companySlug as string, req.body);
         return res.status(200).json(employee);
     }
 
-    async getAll(_req: Request, res: Response) {
-        const employees = await this.employeeService.getAll();
+    async getAll(req: Request, res: Response) {
+        const companySlug = req.params.companySlug;
+        const employees = await this.employeeService.getAll(companySlug as string);
         return res.status(200).json({
             success: true,
             message: "employee fetch successfully",
@@ -25,8 +28,8 @@ export class EmployeeController{
     }
 
     async getByEmployeeCode(req: Request<EmployeeParams>, res: Response) {
-        console.log("get employee code ", req.params.empCode);
-        const employee = await this.employeeService.getByEmployeeCode(req.params.empCode);
+        const companySlug = req.params.companySlug;
+        const employee = await this.employeeService.getByEmployeeCode(companySlug, req.params.empCode);
         return res.status(200).json(employee);
     }
     async getByEmail(req: Request, res: Response) {
@@ -34,11 +37,13 @@ export class EmployeeController{
         return res.status(200).json(employee);
     }
     async update(req: Request<EmployeeParams>, res: Response) {
-        const employee = await this.employeeService.update(req.params.empCode, req.body);
+        const companySlug = req.params.companySlug;
+        const employee = await this.employeeService.update(companySlug, req.params.empCode, req.body);
         return res.status(200).json(employee);
     }
     async delete(req: Request<EmployeeParams>, res: Response) {
-        await this.employeeService.delete(req.params.empCode);
+        const companySlug = req.params.companySlug;
+        await this.employeeService.delete(companySlug, req.params.empCode);
         return res.status(200).json({
             message: "Deleted Employee Successfully;"
         })

@@ -4,7 +4,7 @@ export enum EmployeeStatus {
 }
 
 export interface Employee {
-  id: string;
+  _id: string;
 
   employeeCode: string;
 
@@ -14,7 +14,7 @@ export interface Employee {
   email: string;
   phone: string;
 
-  departmentId: string;
+  department: string;
   designation: string;
 
   salary: number;

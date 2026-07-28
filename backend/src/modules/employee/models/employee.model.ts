@@ -29,10 +29,15 @@ import { EmployeeStatus } from "../interfaces/employee.interface.js";
 
 const employeeSchema = new Schema(
   {
+    companyId: {
+      type: Schema.Types.ObjectId,
+      ref: "Company",
+      required: true
+    },
+
     employeeCode: {
       type: String,
       required: true,
-      unique: true,
       trim: true,
       immutable: true
     },
@@ -133,5 +138,10 @@ const employeeSchema = new Schema(
     timestamps: true,
   }
 );
+
+employeeSchema.index(
+  { companyId: 1, employeeCode: 1 },
+  { unique:true }
+)
 
 export const EmployeeModel = model("Employee", employeeSchema);
