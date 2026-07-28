@@ -61,7 +61,7 @@ export class EmployeeService{
             throw new Error("Employee does not exists")
         }
         const password = data?.password;
-        if(data?.password){
+        if(password){
             const hashedPassword = await bcrypt.hash(password, 10);
             data.password = hashedPassword;
         }
