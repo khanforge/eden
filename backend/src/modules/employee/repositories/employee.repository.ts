@@ -1,10 +1,11 @@
 import { EmployeeModel } from "../models/employee.model.js";
-import type { CreateEmployeeDto } from "../dto/create-employee.dto.js";
+import type { CreateEmployeeData } from "../dto/create-employee.dto.js";
 import type { UpdateEmployeeDto } from "../dto/update-employee.dto.js";
 import { EmployeeStatus } from "../interfaces/employee.interface.js";
+import { Types } from "mongoose";
 
 export class EmployeeRepository{
-    async create(data: CreateEmployeeDto) {
+    async create(data: CreateEmployeeData) {
         return EmployeeModel.create(data);
     }
     async findById(id: string) {
@@ -33,9 +34,10 @@ export class EmployeeRepository{
             }
         });
     }
-    async findByEmployeeCode(employeeCode: string) {
+    async findByEmployeeCode(companyId: Types.ObjectId, employeeCode: string) {
         return EmployeeModel.findOne({
             employeeCode: employeeCode,
+            companyId: companyId,
             isActive: true
         }).populate({
             path: "groups",
@@ -44,8 +46,9 @@ export class EmployeeRepository{
             }
         });
     }
-    async findAll() {
+    async findAll(companyId: Types.ObjectId) {
         return EmployeeModel.find({
+            companyId: companyId,
             isActive: true
         }).populate({
             path: "groups",
@@ -54,10 +57,12 @@ export class EmployeeRepository{
             }
         });
     }
-    async update(employeeCode: string, data: UpdateEmployeeDto) {
-        console.log("employee repo ", employeeCode)
+    async update(companyId: Types.ObjectId, employeeCode: string, data: UpdateEmployeeDto) {
         return EmployeeModel.findOneAndUpdate(
-            { employeeCode: employeeCode },
+            {
+                employeeCode: employeeCode,
+                companyId: companyId
+             },
             data,
             {
                 new: true,
@@ -65,40 +70,50 @@ export class EmployeeRepository{
             }
         )
     }
-    async softDelete(employeeCode:string) {
+    async softDelete(companyId: Types.ObjectId, employeeCode:string) {
         return EmployeeModel.findOneAndUpdate(
-            { employeeCode: employeeCode },
+            {
+                employeeCode: employeeCode,
+                companyId: companyId
+             },
             { isActive:false },
             { new:true },
         )
     }
-    async updateLastLogin(employeeCode: string) {
+    async updateLastLogin(companyId: Types.ObjectId, employeeCode: string) {
         const employee = EmployeeModel.findOneAndUpdate(
-            { employeeCode: employeeCode },
+            {
+                employeeCode: employeeCode,
+                companyId: companyId
+            },
             { lastLogin: new Date() },
             {new:true}
         )
         return employee
     }
-    async count() {
-        return EmployeeModel.countDocuments();
+    async count(companyId: Types.ObjectId) {
+        return EmployeeModel.countDocuments({
+            companyId: companyId
+        });
     }
 
-    async countActive(){
+    async countActive(companyId: Types.ObjectId){
         return EmployeeModel.countDocuments({
+            companyId:companyId,
             status: EmployeeStatus.ACTIVE
         })
     }
 
-    async countDeleted(){
+    async countDeleted(companyId: Types.ObjectId){
         return EmployeeModel.countDocuments({
+            companyId:companyId,
             isActive: false
         })
     }
 
-    async assignGroups(employeeCode: string, groupIds: string[]) {
+    async assignGroups(companyId: Types.ObjectId, employeeCode: string, groupIds: string[]) {
         return EmployeeModel.findOneAndUpdate(
-            { employeeCode: employeeCode, isActive:true },
+            { companyId: companyId, employeeCode: employeeCode, isActive:true },
             { groups: groupIds },
             {
                 new: true,

@@ -7,14 +7,17 @@ const PermissionSchema = new Schema(
       required: true,
       trim: true,
     },
-
+    
     code: {
       type: String,
       required: true,
-      unique: true,
-      immutable: true,
-      lowercase: true,
       trim: true,
+      immutable: true
+    },
+      
+    companyId: {
+      type: Schema.Types.ObjectId,
+      required: true,
     },
 
     module: {
@@ -36,6 +39,16 @@ const PermissionSchema = new Schema(
   },
   {
     timestamps: true,
+  }
+)
+
+PermissionSchema.index(
+  {
+    code: 1,
+    companyId:1
+  },
+  {
+    unique: true
   }
 )
 

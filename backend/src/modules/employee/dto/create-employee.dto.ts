@@ -1,10 +1,9 @@
 import { EmployeeStatus } from "../interfaces/employee.interface.js";
+import { Types } from "mongoose";
 
 export interface CreateEmployeeDto {
   firstName: string;
   lastName: string;
-
-  employeeCode: string;
 
   email: string;
   password: string;
@@ -25,6 +24,11 @@ export interface CreateEmployeeDto {
   profileImage?: string;
 
   groups?: string[];
+}
+
+export interface CreateEmployeeData extends CreateEmployeeDto{
+  employeeCode: string;
+  companyId: Types.ObjectId;
 }
 
 // export interface CreateDepartmentDto{

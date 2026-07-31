@@ -1,9 +1,10 @@
 import { PermissionModel } from "../models/permission.models.js";
-import { createPermissionDto } from "../dto/create-permission.dto.js";
+import { createPermissionData } from "../dto/create-permission.dto.js";
 import { updatePermissionDto } from "../dto/update-permission.dto.js";
+import { Types } from "mongoose";
 
 export class PermissionRepository {
-    async create(data: createPermissionDto) {
+    async create(data: createPermissionData) {
         return PermissionModel.create(data);
     }
     async findById(id: string) {
@@ -12,22 +13,29 @@ export class PermissionRepository {
             isActive: true
         });
     }
-    async findAll() {
+    async findAll(companyId: Types.ObjectId) {
         return PermissionModel.find({
+            companyId: companyId,
             isActive: true
         }).sort({
             module: 1,
             code: 1
         });
     }
-    async findByCode(code: string) {
+    async findByCode(companyId: Types.ObjectId, code: string) {
         return PermissionModel.findOne(
-            { code: code },
+            {
+                code: code,
+                companyId: companyId
+            },
         )
     }
-    async update(code: string, data:updatePermissionDto) {
+    async update(companyId: Types.ObjectId, code: string, data:updatePermissionDto) {
         return PermissionModel.findOneAndUpdate(
-            { code: code },
+            {
+                code: code,
+                companyId: companyId
+            },
             data,
             {
                 new: true,
@@ -35,9 +43,12 @@ export class PermissionRepository {
             }
         )
     }
-    async softDelete(code: string) {
+    async softDelete(companyId: Types.ObjectId, code: string) {
         return PermissionModel.findOneAndUpdate(
-            { code: code },
+            {
+                code: code,
+                companyId: companyId
+             },
             { isActive: false },
             {new: true}
         )

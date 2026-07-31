@@ -5,8 +5,13 @@ const groupSchema = new Schema(
     name: {
       type: String,
       required: true,
-      unique: true,
       trim: true,
+    },
+
+    companyId: {
+      type: Schema.Types.ObjectId,
+      ref: "Company",
+      req: true
     },
 
     description: {
@@ -30,5 +35,15 @@ const groupSchema = new Schema(
     timestamps: true,
   }
 );
+
+groupSchema.index(
+  {
+    name: 1,
+    companyId: 1
+  },
+  {
+    unique: true,
+  }
+)
 
 export const GroupModel = model("Group", groupSchema);

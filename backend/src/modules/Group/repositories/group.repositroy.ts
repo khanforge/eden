@@ -1,9 +1,10 @@
 import { GroupModel } from "../models/group.models.js";
-import { createGroupDto } from "../dto/create-group.dto.js";
+import { createGroupData } from "../dto/create-group.dto.js";
 import { updateGroupDto } from "../dto/update-group.dto.js";
+import { Types } from "mongoose";
 
 export class GroupRepository {
-  async create(data: createGroupDto) {
+  async create(data: createGroupData) {
     return GroupModel.create(data);
   }
 
@@ -14,29 +15,41 @@ export class GroupRepository {
     }).populate("permissions");
   }
 
-  async findByName(name: string) {
+  async findByName(companyId: Types.ObjectId, name: string) {
     return GroupModel.findOne({
+      companyId: companyId,
       name,
       isActive: true,
     });
   }
 
-  async findAll() {
+  async findAll(companyId: Types.ObjectId) {
     return GroupModel.find({
+      companyId: companyId,
       isActive: true,
     }).populate("permissions");
   }
 
-  async update(id: string, data: updateGroupDto) {
-    return GroupModel.findByIdAndUpdate(id, data, {
-      new: true,
-      runValidators: true,
-    });
+  async update(companyId: Types.ObjectId, name: string, data: updateGroupDto) {
+    return GroupModel.findOneAndUpdate(
+      {
+        companyId: companyId,
+        name: name
+      },
+      data,
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
   }
 
-  async softDelete(id: string) {
-    return GroupModel.findByIdAndUpdate(
-      id,
+  async softDelete(companyId: Types.ObjectId, name: string) {
+    return GroupModel.findOneAndUpdate(
+      {
+        companyId: companyId,
+        name: name
+      },
       {
         isActive: false,
       },
